@@ -8,3 +8,4 @@ typechain-types
 #Hardhat files
 cache
 .openzeppelin/unknown-31337.json
+artifacts

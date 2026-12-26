@@ -2,10 +2,6 @@
 
 A decentralised voting app. Elections, candidates and votes live in a smart contract on the Ethereum Sepolia test network, with no central database.
 
-**Live demo:** https://dection-drab.vercel.app (needs MetaMask with Sepolia ETH)
-
-The demo may run an earlier version of the site and contract than this repository.
-
 ## Stack
 
 Next.js, Ethers.js, Solidity 0.8.9, Hardhat, OpenZeppelin upgradeable proxies, Three.js.
@@ -28,4 +24,4 @@ cd web3 && npm install && npm test     # contract tests
 cd client && npm install && npm run dev
 ```
 
-To deploy your own contract, copy `web3/.env.example` to `web3/.env`, fill it in, and run `npx hardhat run scripts/deploy.js --network sepolia`. Then set `NEXT_PUBLIC_CONTRACT_ADDRESS` in `client/.env.local`.
+To deploy your own contract, run `node scripts/new-wallet.js` in `web3`, fund the address it prints with Sepolia ETH, and run `npx hardhat run scripts/deploy.js --network sepolia`. Then set `NEXT_PUBLIC_CONTRACT_ADDRESS` in `client/.env.local`.

@@ -1,6 +1,5 @@
 import { facebook, instagram, linkedin, twitter, send, shield, star } from "../../public/assets";
 
-export const contractAddress = '0xbf5B6B537E8357D2e2B95FFA6f9D2b9A508447B8'
 
 export const navLinks2 = [
   {
