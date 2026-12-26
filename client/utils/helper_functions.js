@@ -8,6 +8,12 @@ export function verify_aadhar(aadhar_number) {
     return false;
 }
 
+// A made-up ID for visitors to register with. The list is large, so clashes are unlikely.
+export function sample_id() {
+    const ids = Object.keys(aadhar);
+    return ids[Math.floor(Math.random() * ids.length)];
+}
+
 export function convertToUNIX(date) {
     return Math.floor(new Date(date).getTime() / 1000);
 }

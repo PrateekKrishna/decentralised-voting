@@ -60,8 +60,8 @@ const CreateElection = () => {
 
         <form onSubmit={vision} className="w-full md:lg-[80%] lg:w-[75%] mt-[65px] flex flex-col gap-[30px]">
           <FormField
-            labelName="Aadhar number*"
-            placeholder="Enter your Aadhar"
+            labelName="Sample ID*"
+            placeholder="The sample ID you registered with"
             inputType="number"
             value={form.aadhar}
             handleChange={(e) => handleFormFieldChange('aadhar', e)}

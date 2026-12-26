@@ -32,8 +32,8 @@ const SignUpCard = (props) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!verify_aadhar(form.aadhar)) {
-            toast.error("This aadhar doesn't exists")
-            return console.log("This aadhar doesn't exists");
+            toast.error("Unknown ID. Sign up with a sample ID first.")
+            return;
         }
         if (address) {
 
@@ -69,7 +69,7 @@ const SignUpCard = (props) => {
                     <div className="bg-[#283457] text-white px-2 py-3  rounded-t-xl h-[130px]">
                         <div className='content text-2xl  md:text-3xl  text-center text-white'>Welcome to De<span className='text-[#60e0e6]'>ction</span></div>
 
-                        <div className='mx-auto items-center flex justify-center'><input onChange={(e) => { handleFormFieldChange('aadhar', e) }} type="text" placeholder="Enter your Aadhar no" className=' outline-none text-black rounded-xl h-[40px] w-[82%]  mt-7  px-5 py-3'></input></div>
+                        <div className='mx-auto items-center flex justify-center'><input onChange={(e) => { handleFormFieldChange('aadhar', e) }} type="text" placeholder="Sample ID" className=' outline-none text-black rounded-xl h-[40px] w-[82%]  mt-7  px-5 py-3'></input></div>
                     </div>
 
                     <div className='mx-auto items-center flex justify-center'><input onChange={(e) => { handleFormFieldChange('password', e) }} type={pass} placeholder="Password" className=' outline-none text-black rounded-xl h-[40px] w-[80%]  mt-3 mb-1   px-5 py-3'></input></div>

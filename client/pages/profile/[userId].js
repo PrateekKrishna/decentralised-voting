@@ -122,7 +122,7 @@ export default function Profile() {
               <div className="text-4xl font-epilogue">{userData.name}</div>
               <div className="info mt-6">
                 <div className="aadhar text-white  font-epilogue">
-                  Aadhar Number: {aadhar_num}
+                  Sample ID: {aadhar_num}
                 </div>
                 <div className="dob text-white mt-1 font-epilogue">
                   DOB: {userData.dob}

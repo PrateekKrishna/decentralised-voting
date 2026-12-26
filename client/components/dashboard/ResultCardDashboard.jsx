@@ -32,7 +32,7 @@ const ResultCardDashboard = ({ name, expandedOn, setExpandedOn, color, allElecti
                                 candidateCount={election?.candidates?.length}
                                 TotalVotes={parseInt(election?.totalVoted, 10)}
                                 imageURL={speech}
-                                description={"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id justo rutrum,"}
+                                description=""
                                 phase={election?.currPhase}
                             />
                         </li>
@@ -46,7 +46,7 @@ const ResultCardDashboard = ({ name, expandedOn, setExpandedOn, color, allElecti
                                     candidateCount={election?.candidates?.length}
                                     TotalVotes={parseInt(election?.totalVoted, 10)}
                                     imageURL={speech}
-                                    description={"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id justo rutrum, "}
+                                    description=""
                                     phase={election?.currPhase}
                                 />
                             </li>

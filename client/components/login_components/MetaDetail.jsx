@@ -19,9 +19,7 @@ const MetaDetail = () => (
         Easily connect with your <br className="sm:block hidden" /> Metamask Wallet
       </h2>
       <p className={`${styles.paragraph} max-w-[470px] mt-5`}>
-        Elit enim sed massa etiam. Mauris eu adipiscing ultrices ametodio
-        aenean neque. Fusce ipsum orci rhoncus aliporttitor integer platea
-        placerat.
+        Connect MetaMask on the Sepolia test network to register and vote. Browsing elections needs no wallet.
       </p>
 
 

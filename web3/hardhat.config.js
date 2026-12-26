@@ -18,6 +18,7 @@ module.exports = {
     },
   },
   networks: SEPOLIA_RPC_URL && DEPLOYER_PRIVATE_KEY ? {
-    sepolia: { url: SEPOLIA_RPC_URL, accounts: [DEPLOYER_PRIVATE_KEY] }
+    // A fixed 0.1 gwei: the node's own estimate has no margin, so transactions get stuck when fees rise.
+    sepolia: { url: SEPOLIA_RPC_URL, accounts: [DEPLOYER_PRIVATE_KEY], gasPrice: 100_000_000 }
   } : {}
 };

@@ -51,8 +51,7 @@ const Hero = () => {
 
 
         <p className={`${styles.paragraph} max-w-[470px] mt-5`}>
-          Aliqua adipisicing qui do consequat nulla aliqua eu voluptate laborum. Sit irure amet quis eu. Minim dolor adipisicing minim nisi quis.
-          Qui commodo occaecat nisi qui velit.
+          Create elections, add candidates and vote, with every record kept in a smart contract on the Ethereum Sepolia test network. This is a demo: use a sample ID, never a real Aadhaar number.
         </p>
 
         <Button styles={`mt-6 mx-auto md:mx-0`} />

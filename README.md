@@ -2,6 +2,10 @@
 
 A decentralised voting app. Elections, candidates and votes live in a smart contract on the Ethereum Sepolia test network, with no central database.
 
+**Live demo:** https://dection-voting.vercel.app (browsing needs no wallet; voting needs MetaMask with Sepolia test ETH)
+
+**Contract:** [`0xaCd0eE40AFE1Ea7c91f9Ffd6BfDfeCA4f70Ef0A7`](https://sepolia.etherscan.io/address/0xaCd0eE40AFE1Ea7c91f9Ffd6BfDfeCA4f70Ef0A7) on Sepolia
+
 ## Stack
 
 Next.js, Ethers.js, Solidity 0.8.9, Hardhat, OpenZeppelin upgradeable proxies, Three.js.

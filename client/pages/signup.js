@@ -10,7 +10,7 @@ import Loader from '../components/Loader';
 import meta from '../public/metamask.png'
 import { useRouter } from 'next/router';
 // import AlertCard from '../components/alert';
-import { verify_aadhar, generate_hash } from '../utils/helper_functions';
+import { verify_aadhar, generate_hash, sample_id } from '../utils/helper_functions';
 import { AiFillEye, AiFillEyeInvisible } from 'react-icons/ai'
 import { toast, ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
@@ -30,6 +30,7 @@ const SignUp = () => {
         dob: '',
     });
     const [pass, setPass] = useState("password")
+    const [sampleId] = useState(sample_id);
 
     const handlePass = (event) => {
         if (pass === "password") setPass("text")
@@ -43,8 +44,7 @@ const SignUp = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!verify_aadhar(form.aadhar)){
-            toast.error("This aadhar doesn't exists, use one of the aadhar from console log")
-            console.log("Available Aadhars: " , "544739466360", "281010769460", "103538249747", "815297666199");
+            toast.error(`Unknown ID. Try this sample ID: ${sampleId}`)
             return;
         }
         if (address) {
@@ -92,8 +92,8 @@ const SignUp = () => {
                         handleChange={(e) => handleFormFieldChange('name', e)}
                     />
                     <FormField
-                        labelName="Aadhar*"
-                        placeholder="Enter your aadhar number"
+                        labelName={`Sample ID* (use ${sampleId}, never a real Aadhaar number)`}
+                        placeholder={sampleId}
                         inputType="text"
                         value={form.aadhar}
                         handleChange={(e) => handleFormFieldChange('aadhar', e)}
@@ -101,7 +101,7 @@ const SignUp = () => {
                     <div>
                         <FormField
                             labelName="Password*"
-                            placeholder="Enter new password"
+                            placeholder="Make one up, do not reuse a real password"
                             inputType={pass}
                             value={form.password}
                             handleChange={(e) => handleFormFieldChange('password', e)}
