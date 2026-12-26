@@ -85,7 +85,7 @@ const SignUp = () => {
                     </div>
 
                     <FormField
-                        labelName="Name*"
+                        labelName="Name* (a nickname is fine, it is stored publicly)"
                         placeholder="Enter your name"
                         inputType="text"
                         value={form.name}
@@ -110,7 +110,7 @@ const SignUp = () => {
                     </div>
 
                     <FormField
-                        labelName="DOB *"
+                        labelName="Date of birth* (make one up, it is stored publicly)"
                         placeholder="Enter your dob"
                         inputType="date"
                         value={form.dob}
