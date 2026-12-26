@@ -5,6 +5,7 @@ import ResultCardDashboard from "../components/dashboard/ResultCardDashboard";
 import ElectionCard from "../components/dashboard/ElectionCard";
 import { logger } from "ethers";
 import PasswordPopper from "../components/PasswordPopper";
+import speech from "../public/speech.svg";
 
 export default function Home() {
   const { getAllElections } = useStateContext();
@@ -22,25 +23,12 @@ export default function Home() {
     }
   };
 
-  function onSearch(event) {
-    const newFilter = allElections.table
-      ?.map((e, i) => (i == searchword ? i : undefined))
-      .filter((value) => {
-        return value;
-      });
-    if (searchword === "") {
-      setFilteredData([]);
-    } else {
-      setFilteredData(newFilter);
-    }
-    console.log(filtereddata);
-  }
+
 
   useEffect(() => {
     try {
       getAllElections().then((data) => {
         setAllElections({ ...allElections, table: data });
-        console.log(allElections.table);
       });
     } catch (error) {
       console.log(error);
@@ -48,55 +36,29 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="bg-primary bg-[#01040f] w-full justify-center overflow-hidden flex flex-wrap gap-[100px] align-center pt-[50px] pb-[50px]">
-      <SearchBar />
-      <div className="z-100 bg-primary bg-[#01040f] w-full justify-center overflow-hidden flex flex-wrap gap-[100px] align-center pt-3 pb-[50px]">
-        {/* {console.log((allElections.table))} */}
-        {!searchword ? (
-          <div>
-            <ResultCardDashboard
-              name="Upcoming Elections"
-              color="bg-yellow-500"
-              expandedOn={expandedPre}
-              setExpandedOn={setExpandedPre}
-              allElections={allElections}
-            />
-            <ResultCardDashboard
-              name="Ongoing Elections"
-              color="bg-green-500"
-              expandedOn={expandedOn}
-              setExpandedOn={setExpandedOn}
-              allElections={allElections}
-            />
-            <ResultCardDashboard
-              name="Past Elections"
-              color="bg-red-500"
-              expandedOn={expandedPast}
-              setExpandedOn={setExpandedPast}
-              allElections={allElections}
-            />
-          </div>
-        ) : !filtereddata.length == 0 ? (
-          filtereddata?.map((election, ind) => (
-            <li className="mx-4" key={election.id}>
-              <ElectionCard
-                key={ind}
-                id={ind}
-                title={election?.name}
-                candidateCount={election?.candidates?.length}
-                TotalVotes={parseInt(election?.totalVoted, 10)}
-                imageURL={speech}
-                description={
-                  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id justo rutrum,"
-                }
-                phase={election?.currPhase}
-              />
-            </li>
-          ))
-        ) : (
-          <div className="text-white"></div>
-        )}
-      </div>
-    </div>
+    <div className="h-screen bg-primary bg-[#01040f] w-full justify-center overflow-hidden flex flex-wrap gap-[100px] align-center pt-[50px] pb-[50px]" >
+            {/* <SearchBar /> */}
+            <div className='z-100 bg-primary bg-[#01040f] w-full justify-center overflow-hidden flex flex-wrap gap-[100px] align-center pt-3 pb-[50px]'>
+
+                {/* {console.log(allElections.table)} */}
+                {allElections.table?.map((election, ind) =>
+                    <ElectionCard
+                        key={ind}
+                        id={ind}
+                        title={election?.name}
+                        candidateCount={election?.candidates?.length}
+                        TotalVotes={parseInt(election?.totalVoted, 10)}
+                        imageURL={speech}
+                        description={["Voting has not started yet.", "Voting is open.", "Voting has ended. Open it to see the results."][election?.currPhase]}
+                        phase={election?.currPhase}
+                    />
+                )}
+
+            </div>
+            {/* <div className="absolute z-[0] w-[40%] h-[35%] top-20 pink__gradient" />
+            <div className="absolute z-[1] w-[30%] h-[20%] rounded-full white__gradient bottom-60" />
+            <div className="absolute z-[0] w-[50%] h-[50%] right-20 bottom-20 blue__gradient" /> */}
+        </div >
+
   );
 }

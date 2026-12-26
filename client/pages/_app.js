@@ -26,7 +26,7 @@ export default function App({ Component, pageProps }) {
 
         <div className={`bg-primary bg-[#01040f] ${styles.paddingX} ${styles.flexCenter}`}>
           <div className={`${styles.boxWidth}`}>
-            <Footer />
+            {/* <Footer /> */}
           </div>
         </div>
 

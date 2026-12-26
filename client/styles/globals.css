@@ -221,7 +221,7 @@ p {
   overflow: hidden;
   border-radius: 10px;
 } */
-.di::before {
+/* .di::before {
   content: "";
   width: 200px;
   height: 800px;
@@ -248,4 +248,4 @@ p {
   100% {
     transform: rotate(360deg);
   }
-}
+} */

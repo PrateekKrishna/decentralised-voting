@@ -1,8 +1,7 @@
 import React, { useContext, createContext, useEffect, useState } from "react";
 import { ethers } from "ethers";
 const StateContext = createContext();
-import { contractABI, contractAddress } from "./constants";
-import convertToUNIX from "../utils/helper_functions"
+import { contractABI, contractAddress, readOnlyRpcUrl } from "./constants";
 if (typeof window !== "undefined") {
   var { ethereum } = window;
 }
@@ -17,6 +16,14 @@ const getEthereumContract = () => {
   );
   return transactionsContract;
 };
+
+// Reads work without MetaMask; anything that changes state still needs a wallet.
+const getReadOnlyContract = () =>
+  new ethers.Contract(
+    contractAddress,
+    contractABI,
+    new ethers.providers.JsonRpcProvider(readOnlyRpcUrl, "sepolia")
+  );
 
 //use local storage hook
 function useLocalStorage(key, initialValue, isSSR) {
@@ -64,7 +71,7 @@ export const StateContextProvider = ({ children }) => {
   const checkIfWalletIsConnected = async () => {
     try {
       if (!ethereum) {
-        return alert("Please install MetaMask wallet, and get sepoliaETH from 'https://sepoliafaucet.com/' ");
+        return; // visitors without a wallet can still browse elections
       }
 
       const accounts = await ethereum.request({
@@ -201,8 +208,7 @@ export const StateContextProvider = ({ children }) => {
   //Function to get election results
   const getElectionResults = async (electionID) => {
     try {
-      if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = getReadOnlyContract();
       const electionResult = await smartContract.getElectionResults(electionID);
       return electionResult
     } catch (error) {
@@ -253,7 +259,6 @@ export const StateContextProvider = ({ children }) => {
       if (!ethereum) return alert("Please install MetaMask Wallet");
       const smartContract = getEthereumContract();
       const isValidCredentials = await smartContract.checkCredentials(aadhar, password);
-      console.log(isValidCredentials);
       return isValidCredentials
 
     } catch (error) {
@@ -264,8 +269,7 @@ export const StateContextProvider = ({ children }) => {
   //Function to get election by id
   const getElectionById = async (election_id) => {
     try {
-      if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = getReadOnlyContract();
       const election = await smartContract.getElectionById(election_id);
       // console.log(election);
       return election
@@ -276,8 +280,7 @@ export const StateContextProvider = ({ children }) => {
 
   const getAllElections = async () => {
     try {
-      if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = getReadOnlyContract();
       const allElections = await smartContract.getAllElections();
       // console.log(allElections);
       return allElections

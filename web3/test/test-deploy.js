@@ -25,14 +25,14 @@ describe("User Contract", function() {
         const _name = "Raj Aryan";
         const _dob = "18 June 2002";
         const _aadhar = "6214290200";
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         // creates new User with the above Parameters
         await HardhatUser.createUser(_name, _dob, _aadhar, _password);
         const user = await HardhatUser.getUser(_aadhar);
 
-        expect(user.name === _name);
-        expect(user.dob === _dob);
-        expect(user.noOfElections === 0);
+        expect(user.name).to.equal(_name);
+        expect(user.dob).to.equal(_dob);
+        expect(user.noOfElections.toNumber()).to.equal(0);
     });
 
     it("Should Log User in with correct Credentials", async function() {
@@ -41,14 +41,14 @@ describe("User Contract", function() {
         const _name = "Raj Aryan";
         const _dob = "18 June 2002";
         const _aadhar = "62142902007";
-        const _password1 = bcryptjs.hash('testing', 5);
-        const _password2 = bcryptjs.hash('tester', 5);
+        const _password1 = await bcryptjs.hash('testing', 5);
+        const _password2 = await bcryptjs.hash('tester', 5);
         // creates new User with the above Parameters
         await HardhatUser.createUser(_name, _dob, _aadhar, _password1);
         const loggedIn = await HardhatUser.checkCredentials(_aadhar, _password1);
         const notLoggedIn = await HardhatUser.checkCredentials(_aadhar, _password2)
-        expect(loggedIn == true);
-        expect(notLoggedIn == false);
+        expect(loggedIn).to.equal(true);
+        expect(notLoggedIn).to.equal(false);
     })
 
     it("Should Not Create Accounts with same Aadhar", async function() {
@@ -56,7 +56,7 @@ describe("User Contract", function() {
         const _name = ["Raj Aryan", "Raturi"];
         const _dob = ["18 June 2002", "19 Dec 2001"];
         const _aadhar = ["62142902078"];
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         // create a User with the above Parameters
         await HardhatUser.createUser(_name[0], _dob[0], _aadhar[0], _password);
         // check for requires failing
@@ -68,7 +68,7 @@ describe("User Contract", function() {
         const _name = ["Raj Aryan", "Raturi"];
         const _dob = ["18 June 2002", "19 Dec 2001"];
         const _aadhar = ["62129020078"];
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         // create a User with the above Parameters
         await HardhatUser.createUser(_name[0], _dob[0], _aadhar[0], _password);
         await expect(HardhatUser.getUser("false number")).to.be.revertedWith("Invalid user");
@@ -80,7 +80,7 @@ describe("User Contract", function() {
         const _dob = "18 June 2002";
         const _aadhar = "62149020078";
         const _image_url = "https://www.google.com";
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         // creates new User with the above Parameters
         await HardhatUser.createUser(_name, _dob, _aadhar, _password);
     
@@ -94,16 +94,16 @@ describe("User Contract", function() {
         const _dob = "18 June 2002";
         const _aadhar = "62142900078";
         const _image_url = "https://www.google.com";
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         // creates new User with the above Parameters
         await HardhatUser.createUser(_name, _dob, _aadhar, _password);
 
-        const createdElection = await HardhatUser.createElection(_image_url, _aadhar, _name, Math.floor(new Date().getTime()/1000) + 100000, Math.floor(new Date().getTime()/1000) + 103600, _password);
+        await HardhatUser.createElection(_image_url, _aadhar, _name, Math.floor(new Date().getTime()/1000) + 100000, Math.floor(new Date().getTime()/1000) + 103600, _password);
         const election = await HardhatUser.getElections(_aadhar);
         
-        expect(election.length === 1);
-        expect(election[0].name === _name);
-        expect(createdElection.value.toNumber === election[0].id.toNumber());
+        expect(election.length).to.equal(1);
+        expect(election[0].name).to.equal(_name);
+        expect(election[0].id.toNumber()).to.equal(0);
     });
 
     it("Can Start Voting", async function() {
@@ -157,7 +157,7 @@ describe("User Contract", function() {
         await expect(HardhatUser.getCandidates(5, _aadhar)).to.be.revertedWith("Invalid Election ID");
         const candidates = await HardhatUser.getCandidates(0, _aadhar);
 
-        expect(candidates[0].name === "Raj Aryan");
+        expect(candidates[0].name).to.equal("Raj Aryan");
     });
 
     it("Can Cast Votes", async function() {
@@ -177,9 +177,9 @@ describe("User Contract", function() {
         await HardhatUser.startVoting(0, _aadhar, _password);
         await expect(HardhatUser.doVote(0, 5, _aadhar, _password)).to.be.revertedWith("Invalid Candidate ID");
        
-        const votes = await HardhatUser.doVote(0, 0, _aadhar, _password);
+        await HardhatUser.doVote(0, 0, _aadhar, _password);
 
-        expect(votes.length === 2);
+        expect((await HardhatUser.getElectionById(0)).totalVoted.toNumber()).to.equal(1);
 
         await expect(HardhatUser.doVote(0, 0, _aadhar, _password)).to.be.revertedWith("Voter has already voted");
     });
@@ -213,8 +213,8 @@ describe("User Contract", function() {
         for(let i=1;i<result[0].length;i++) {
             if(result[1][max] < result[1][i]) max = i;
         }
-        expect(result[1][max] === 3);
-        expect(result[0][max].name === "Raj Aryan");
+        expect(result[1][max].toNumber()).to.equal(3);
+        expect(result[0][max].name).to.equal("Raj Aryan");
     });
 
     it("Can Return Election given it's ID", async function() {
@@ -227,14 +227,14 @@ describe("User Contract", function() {
         const _aadhar = [ "621429020078", "621429020077", "621429020079" ];
         const _start_date = Math.floor(new Date().getTime()/1000);
         const _end_date = Math.floor(new Date().getTime()/1000) + 3600;  
-        const _password = bcryptjs.hash('testing', 5);
+        const _password = await bcryptjs.hash('testing', 5);
         await HardhatUser.createUser(_nam, _dob, _aadhar[0], _password);
         await HardhatUser.createElection(_image_url, _aadhar[0], _name[0], _start_date+100000, _end_date+100000, _password);
         await HardhatUser.createElection(_image_url, _aadhar[0], _name[1], _start_date+100000, _end_date+100000, _password);
         const election1 = await HardhatUser.getElectionById(0);
         const election2 = await HardhatUser.getElectionById(1);
-        expect(election1.name == _name[0]);
-        expect(election2.name == _name[1]);
+        expect(election1.name).to.equal(_name[0]);
+        expect(election2.name).to.equal(_name[1]);
     });
 
     it("Get Phases of all Elections", async function() {
@@ -244,20 +244,20 @@ describe("User Contract", function() {
         const _start_date = Math.floor(new Date().getTime()/1000);
         const _end_date = Math.floor(new Date().getTime()/1000) + 3600;
         const _aadhar = [ "621429020078", "621429020077", "621429020079" ];
-        const _password = bcryptjs.hash('testing', 5); 
+        const _password = await bcryptjs.hash('testing', 5); 
         await HardhatUser.createUser("Rahul", "18 June 2002", _aadhar[0], _password);
         await HardhatUser.createElection(_image_url, _aadhar[0], _name[0], _start_date+100000, _end_date+100000, _password);
         await HardhatUser.createElection(_image_url, _aadhar[0], _name[1], _start_date+100000, _end_date+100000, _password);
         let all_phases = await HardhatUser.getPhase();
-        expect(all_phases.length == 0);
-        expect(all_phases[0] == 0 && all_phases[1] == 0);
+        expect(all_phases.length).to.equal(2);
+        expect(all_phases).to.deep.equal([0, 0]);
 
         await HardhatUser.startVoting(0, _aadhar[0], _password);
         all_phases = await HardhatUser.getPhase();
-        expect(all_phases[0] == 1 && all_phases[1] == 0);
+        expect(all_phases).to.deep.equal([1, 0]);
 
         await HardhatUser.endVoting(0, _aadhar[0], _password);
         all_phases = await HardhatUser.getPhase();
-        expect(all_phases[0] == 2 && all_phases[1] == 0);
+        expect(all_phases).to.deep.equal([2, 0]);
     });
 });

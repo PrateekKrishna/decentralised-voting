@@ -1,5 +1,6 @@
 
 import Image from 'next/image'
+import Link from 'next/link'
 import meta from "../../public/metamask.png"
 import { useStateContext } from '../../context';
 import { useState } from 'react';
@@ -43,7 +44,6 @@ const SignUpCard = (props) => {
 
                 setUser(true);
                 const electionofuser = await getElectionOfUser(form.aadhar);
-                console.log(electionofuser);
                 const data = { aadhar: form.aadhar }
                 const token = jwt.sign(data, "seekret key(change later and keep in env file)", { expiresIn: '1d' })
                 setUserInfo({ token: token });
@@ -55,7 +55,6 @@ const SignUpCard = (props) => {
                 setIsLoading(false);
                 toast.error("Wrong credentials entered.Please check and try again")
             }
-            console.log(form);
         }
         else {
             notify()
@@ -82,7 +81,7 @@ const SignUpCard = (props) => {
                     Sign In
 
                 </div>
-                <p className='text-white text-sm text-center mt-4'>New to Dection? <a href='/signup' onClick={props.on} className=' underline hover:text-blue-300 cursor-pointer'>Sign up</a></p>
+                <p className='text-white text-sm text-center mt-4'>New to Dection? <Link href='/signup' onClick={props.on} className=' underline hover:text-blue-300 cursor-pointer'>Sign up</Link></p>
             </div>
             <ToastContainer />
         </div>

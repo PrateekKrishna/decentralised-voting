@@ -5,8 +5,8 @@ import { create } from "ipfs-http-client";
 import fs from "fs";
 
 async function ipfsClient() {                                              //function to invoke ipfs operations
-  const projectId = "2OMeEze005jZ0wwPPjbBoZOgJb3";                         //save in env variables
-  const projectSecret = "93d12466ddd31fed6ab66a9d6b2e2395";                // ""
+  const projectId = process.env.INFURA_PROJECT_ID;                         //save in env variables
+  const projectSecret = process.env.INFURA_PROJECT_SECRET;                // ""
   const auth =
     "Basic " + Buffer.from(projectId + ":" + projectSecret).toString("base64");
 

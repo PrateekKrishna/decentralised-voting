@@ -47,8 +47,6 @@ const CreateElection = () => {
     const camp = await createCampaign(form.image, form.aadhar, form.title, convertToUNIX(form.startDate), convertToUNIX(form.deadline), generate_hash(form.password))
     setIsLoading(false);
     setForm({ ...form, "password": e.target.value })
-    console.log(camp);
-    console.log(form);
   }
 
   if (user)

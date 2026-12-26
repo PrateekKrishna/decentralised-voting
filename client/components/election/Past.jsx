@@ -11,15 +11,14 @@ const PastPhase = ({ name, party, electionId, election, votes }) => {
 
     return (
         <div className="bg-primary bg-[#01040f] w-full overflow-hidden flex flex-col align-center pb-[100px]">
-            {console.log(election?.table)}
             {/* {console.log(election?.table)} */}
             {/* {console.log("phase is" + election?.table?.candidates)} */}
             <div className="mx-auto h-fit flex-col w-[85%] mt-[10px] rounded-[20px] flex pl-0 md:pl-2 md:text-start text-center items-center justify-center md:items-start md:justify-start   overflow-visible">
                 <h2 className="font-bold text-white text-[40px] w-[600px]">
-                    Hello <br className="md:hidden block" /> Prateek,
+                    Hello,
                 </h2>
                 <p className="text-gradient first-letter:font-bold text-[20px] w-[600px]">
-                    Welome to <br className="md:hidden block" /> Decentralized Election
+                    Welcome to <br className="md:hidden block" /> Decentralized Election
                 </p>
             </div>
             <div className="mx-auto h-[170px] pb-4 w-[85%] bg-blue-gradient mt-[10px] rounded-[20px] flex flex-col pl-0 md:pl-[20px] overflow-visible">

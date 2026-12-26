@@ -26,7 +26,7 @@ const Navbar = () => {
 
   return (
     <nav className="w-full flex py-6 z-100 justify-between items-center navbar">
-      <a href="/" className="w-[124px] h-[32px] text-3xl text-white -mt-3" >De<span className="text-[#60e0e6]">ction</span></a>
+      <Link href="/" className="w-[124px] h-[32px] text-3xl text-white -mt-3">De<span className="text-[#60e0e6]">ction</span></Link>
 
       <ul className="list-none sm:flex text-5sxl hidden justify-end items-center flex-1">
         {user ? navLinks.map((nav, index) => (
