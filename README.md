@@ -11,8 +11,11 @@ A decentralised voting app. Elections, candidates and votes live in a smart cont
 
 This is a learning project, not a system for real elections. See [Limitations](#limitations).
 
+**Never used a blockchain before?** Begin with [New to web3? Start here](#new-to-web3-start-here). It explains every idea from scratch.
+
 ## Contents
 
+- [New to web3? Start here](#new-to-web3-start-here)
 - [Architecture](#architecture)
 - [Try the demo](#try-the-demo)
 - [How an election works](#how-an-election-works)
@@ -23,6 +26,193 @@ This is a learning project, not a system for real elections. See [Limitations](#
 - [Command reference](#command-reference)
 - [Troubleshooting](#troubleshooting)
 - [Limitations](#limitations)
+
+## New to web3? Start here
+
+This part assumes you know nothing about blockchain. Each idea is explained with an example from this app. If you already know web3, skip to [Architecture](#architecture).
+
+### 1. The problem
+
+Most apps keep their data in a database owned by one company. In an ordinary voting app, whoever runs that database could change the vote counts, and you would have no way to tell.
+
+Dection keeps its data on a **blockchain** instead. The rules and the votes are public, and no one can quietly edit the past.
+
+### 2. What is a blockchain?
+
+Imagine a notebook that thousands of computers each keep a full copy of.
+
+- New entries are added in batches called **blocks**.
+- Each block contains a fingerprint of the block before it, which links them in a **chain**.
+- Changing an old entry would change its fingerprint and break every later link, so the other computers would reject the altered copy.
+- The computers, called **nodes**, follow shared rules to agree on which block comes next.
+
+The result is a record that anyone can read and add to, but no single person controls.
+
+### 3. What are Ethereum and Sepolia?
+
+**Ethereum** is a blockchain that can run programs as well as record payments. Its currency is called **ether (ETH)**.
+
+There are separate Ethereum networks:
+
+| Network | Money | Used for |
+|---|---|---|
+| **Mainnet** | Real ETH, worth real money | Real apps |
+| **Sepolia** | Test ETH, free and worth nothing | Practice and testing |
+
+Dection runs only on Sepolia, so nothing in it costs real money. A website that gives away test ETH is called a **faucet**.
+
+### 4. What is a wallet?
+
+A wallet is your identity on the blockchain. It has two main parts:
+
+| Part | Think of it as | Share it? |
+|---|---|---|
+| **Address**, such as `0xaCd0…f0A7` | Your account number | Yes |
+| **Private key** | The key that signs for you | **Never** |
+
+When you approve something, your wallet uses the private key to create a **digital signature**. It proves the request came from you without revealing the key.
+
+A **recovery phrase** is 12 or 24 words that can recreate your private keys. Anyone who has it controls your wallet, and no company can reset it if you lose it.
+
+**MetaMask** is a wallet that runs in your browser. Websites can ask it to do things, but it does not send a transaction until you confirm.
+
+### 5. What is a transaction, and what is gas?
+
+There are two ways to use a blockchain:
+
+| | Reading | Writing |
+|---|---|---|
+| **Example** | Viewing the dashboard | Signing up or voting |
+| **Needs your approval?** | No | Yes, in MetaMask |
+| **Costs a fee?** | No | Yes |
+| **Speed** | Almost instant | Usually 12 to 30 seconds |
+
+A write is called a **transaction**. Computers around the world have to process and store it, so you pay a small fee called **gas**. Bigger jobs use more gas:
+
+> fee = gas used × gas price
+
+These are real figures from the sample elections in this app, at a gas price of 0.1 gwei (1 gwei is a billionth of an ETH):
+
+| Action | Gas used | Fee in test ETH |
+|---|---|---|
+| [Create an election](https://sepolia.etherscan.io/tx/0x851fed59b43b7d120f4bb49aa7f606a7659dd2de0daa7c1bdbc7859094e1a825) | 1,044,793 | 0.000104 |
+| [Register a user](https://sepolia.etherscan.io/tx/0xe0f305c1ae9e09fd3b37b4dfe2c856f8889d1eaa6df3bc130ff1ba60884eded0) | 925,237 | 0.000093 |
+| [Add a candidate](https://sepolia.etherscan.io/tx/0xed58ec991512d2d07b286eba457effbb797ad6b3602f0756e73be0ecbbbe5b71) | 605,870 | 0.000061 |
+| [Vote](https://sepolia.etherscan.io/tx/0xd0d62fc62d00fd501b3d54ba71ccf7f7992628dbc77bdc687b32fafce81b1cba) | 382,400 | 0.000038 |
+| [End an election](https://sepolia.etherscan.io/tx/0xb62a6c864c90855df22ca034f18232d08831f7b9eeb3cea9f09d143b85a42645) | 53,708 | 0.000005 |
+
+The links open **Etherscan**, a website for looking up anything on the blockchain. Every transaction here is public.
+
+### 6. What is a smart contract?
+
+A **smart contract** is a program stored on the blockchain. It has its own address, its own data and functions that people can call. It is like a vending machine: it follows its built-in rules, with no shopkeeper deciding each case.
+
+Dection's rules are written in a language called **Solidity**. This line from [`Election.sol`](web3/contracts/Election.sol) stops double voting:
+
+```solidity
+require(!elections[_electionid].voted[keccak256(abi.encodePacked(_aadhar))], "Voter has already voted");
+```
+
+`require` means "this must be true, or stop". In plain English: *this ID must not have voted in this election already.* If it has, the transaction is **reverted**, meaning nothing changes, although the gas already used is still paid.
+
+### 7. What is a hash?
+
+A **hash** is a fingerprint of some data. The same input always gives the same result, but a tiny change gives a completely different one, and you cannot run it backwards:
+
+```text
+vote  →  0x0932bdf85fc8aa10ac3c22f02317f8f53d4b4f52235ed1eabb3a4cbbe08b5c41
+Vote  →  0xc533daae9af40f17755fbcb0e0b27215f3acee2e97c8cf0fff170286809b7f63
+```
+
+Dection uses hashes to label accounts by ID and to avoid storing passwords as plain text. A hash is not the same as secrecy, though: if the input is easy to guess, someone can hash their guesses and compare. This is one reason to use made-up details here.
+
+### 8. How does a website talk to a contract?
+
+The website needs three things:
+
+1. **The contract's address**, so it knows where to look.
+2. **The ABI**, a list of the contract's functions and what each one expects. It is like a menu. Ours is [`client/context/ABI.json`](client/context/ABI.json).
+3. **A connection to a node.** Reads use a public **RPC endpoint**, which is a web address that answers questions about the blockchain. Writes go through MetaMask.
+
+The **Ethers.js** library combines these, so calling the contract looks like calling an ordinary JavaScript function:
+
+```js
+const tx = await smartContract.doVote(electionID, candidateID, aadhar, password); // MetaMask opens
+await tx.wait(); // wait until the vote is in a block
+```
+
+### 9. Putting it together: what happens when you vote
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Site as Dection website
+    participant MM as MetaMask
+    participant SC as Smart contract
+    You->>Site: Click Cast Vote and enter password
+    Site->>Site: Hash the password
+    Site->>MM: Are we on Sepolia?
+    MM-->>Site: Yes
+    Site->>MM: Please send doVote(...)
+    MM->>You: Show the fee and ask for approval
+    You->>MM: Confirm
+    MM->>SC: Send the signed transaction
+    SC->>SC: Right password and wallet? Election open? Not voted yet?
+    SC->>SC: Add 1 to the candidate and mark the ID as voted
+    SC-->>Site: Included in a block
+```
+
+If any check fails, the whole transaction is reverted and no vote is counted.
+
+### 10. What is a proxy?
+
+A contract's code cannot be edited after it is deployed, which makes fixing bugs difficult. A common solution is to use two contracts:
+
+- The **proxy** has the permanent address and stores the data. It is like a shop's reception desk.
+- The **implementation** contains the rules. It is like the staff behind the desk, who can be replaced without the shop moving.
+
+The website always talks to the proxy. This makes fixes possible, but it also means that whoever controls the proxy can change the rules, so users have to trust them.
+
+### 11. What is really decentralised here?
+
+| Part | Decentralised? | Why |
+|---|---|---|
+| Votes, elections and accounts | Yes | Stored on the blockchain |
+| Voting rules | Partly | Public and enforced by the contract, but the deployment wallet can upgrade it |
+| Website | No | Hosted on Vercel, although anyone can call the contract without it |
+| ID numbers | No | A made-up list bundled with the website |
+
+### Glossary
+
+| Word | Meaning |
+|---|---|
+| **ABI** | The list of functions a contract offers |
+| **Address** | The public identifier of a wallet or contract |
+| **Block** | A batch of transactions added to the chain together |
+| **Deploy** | To put a contract on the blockchain |
+| **Etherscan** | A website for looking up blockchain activity |
+| **Faucet** | A website that gives out free test ETH |
+| **Gas** | The unit that measures the work a transaction needs |
+| **Gwei** | A billionth of an ETH, used for gas prices |
+| **Hardhat** | The tool used here to compile, test and deploy contracts |
+| **Hash** | A fingerprint of data |
+| **Node** | A computer that keeps a copy of the blockchain |
+| **Private key** | The secret that controls a wallet |
+| **Proxy** | A contract that forwards calls to replaceable code |
+| **Revert** | To cancel a transaction so that nothing changes |
+| **RPC endpoint** | A web address used to communicate with a node |
+| **Solidity** | The language the contracts are written in |
+| **Testnet** | A practice network whose money has no value |
+
+### Suggested reading order
+
+1. [Try the demo](#try-the-demo), then look up your transaction on Etherscan.
+2. Read [How an election works](#how-an-election-works).
+3. Read [`User.sol`](web3/contracts/User.sol), starting at `createUser`, then `do_Vote` in [`Election.sol`](web3/contracts/Election.sol).
+4. Read [`client/context/index.jsx`](client/context/index.jsx) to see the website call those functions.
+5. [Run it locally](#run-it-locally), break a rule in a contract and watch a test fail.
+
+To go further, see the [Ethereum developer documentation](https://ethereum.org/en/developers/docs/) and the free [CryptoZombies](https://cryptozombies.io/) Solidity course.
 
 ## Architecture
 
