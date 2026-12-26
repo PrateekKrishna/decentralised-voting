@@ -8,8 +8,8 @@ import Message from './Message';
 export const Dropdown = ({ messages }) => {
     return (
         <div>
-            {messages && messages.map((message) => {
-                return <Message />;
+            {messages && messages.map((message, index) => {
+                return <Message key={index} />;
             })}
         </div>
     );

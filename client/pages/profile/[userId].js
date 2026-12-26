@@ -102,7 +102,7 @@ export default function Profile() {
 
   if (user)
     return (
-      <div className="bg-primary bg-[#01040f]">
+      <div className="bg-primary bg-[#01040f] h-screen">
         {/* {
             electionID.map((eid)=>{
                 console.log(eid);
@@ -129,74 +129,9 @@ export default function Profile() {
                 </div>
               </div>
             </div>
-            {/* <div className="address ml-12 mt-6 flex flex-row "><div className="adressimage rounded-full bg-red-400 h-4 w-4 mt-1 "></div><div className="text-white text-sm ml-2 ">0x67E73647d7efA79Af20D2badf559208EA8dC5413</div></div> */}
           </div>
 
-          <div className="Search Bar mt-20">
-            <div className="mb-4  ml-2 hover:scale-105 duration-200 bg-orange-500 h-10 w-36 px-3 py-2 text-white rounded-2xl  hover:bg-orange-400 flex flex-row">
-              <Link
-                href="/CreateElection"
-                className=" flex flex-row justify-center items-center"
-              >
-                New Election
-                <div className="mt-1 ml-2 ">
-                  <AiFillPlusCircle />
-                </div>
-              </Link>
-            </div>
-            <div className="mb-10 mt-8 flex  ">
-              <SearchBar
-                on={(e) => {
-                  onSearch(e);
-                }}
-                on1={(e) => {
-                  handleChange(e);
-                }}
-              />
-            </div>
-          </div>
-          {!searchword ? (
-            <div>
-              <ResultCardProfile
-                name="Upcoming Elections"
-                electionData={allElections}
-                setExpandedOn={setExpandedUpcoming}
-                expandedOn={expandedUpcoming}
-                color="bg-yellow-500"
-                eIDs={electionID}
-              />
-              <ResultCardProfile
-                name="Ongoing Elections"
-                electionData={allElections}
-                setExpandedOn={setExpandedOn}
-                expandedOn={expandedOn}
-                color="bg-green-500"
-                eIDs={electionID}
-              />
-              <ResultCardProfile
-                name="Past Elections"
-                electionData={allElections}
-                setExpandedOn={setExpandedPast}
-                expandedOn={expandedPast}
-                color="bg-red-500"
-                eIDs={electionID}
-              />
-            </div>
-          ) : !filtereddata.length == 0 ? (
-            filtereddata.map((el) => (
-              <div key={el.id}>
-                <ProfileElectionCard
-                  name={el.name}
-                  id={el.id}
-                  winner={el.winner}
-                  votes={el.votes}
-                  goto={el.id}
-                />
-              </div>
-            ))
-          ) : (
-            <div className="text-white"></div>
-          )}
+          
         </div>
       </div>
     );

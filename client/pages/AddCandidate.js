@@ -63,7 +63,6 @@ const AddCandidate = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(form);
         setVisible(false);
         setIsLoading(true);
 

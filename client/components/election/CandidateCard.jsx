@@ -46,7 +46,6 @@ const CandidateCard = ({ name, party, electionId, candidateId }) => {
 
   const handleVote = async (e) => {
     e.preventDefault();
-    console.log(form);
     setVisible(false);
     setIsLoading(true);
     try {

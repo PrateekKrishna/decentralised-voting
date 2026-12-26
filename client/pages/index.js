@@ -28,10 +28,10 @@ export default function Home() {
 
             <div className={`bg-primary ${styles.paddingX} ${styles.flexCenter}`}>
                 <div className={`${styles.boxWidth}`}>
-                    <Stats />
+                    {/* <Stats />
                     <Features />
                     <MetaDetail />
-                    <EthDetail />
+                    <EthDetail /> */}
 
                 </div>
             </div>

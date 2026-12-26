@@ -57,7 +57,6 @@ const OngoingPhase = ({ name, party, electionId, candidateId, election }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(form);
         setVisible(false);
         setIsLoading(true);
 
@@ -74,14 +73,14 @@ const OngoingPhase = ({ name, party, electionId, candidateId, election }) => {
 
             <div className="mx-auto h-fit flex-col w-[85%] mt-[10px] rounded-[20px] flex pl-0 md:pl-2 md:text-start text-center items-center justify-center md:items-start md:justify-start   overflow-visible">
                 <h2 className="font-bold text-white text-[40px] w-[600px]">
-                    Hello <br className="md:hidden block" /> Prateek,
+                    Hello,
                 </h2>
                 <p className="text-gradient first-letter:font-bold text-[20px] w-[600px]">
-                    Welome to <br className="md:hidden block" /> Decentralized Election
+                    Welcome to <br className="md:hidden block" /> Decentralized Election
                 </p>
             </div>
             <div className="mx-auto flex-col h-[170px] w-[85%] bg-blue-gradient mt-[10px] rounded-[20px] flex  pl-0 md:pl-[20px] overflow-visible">
-                <p className="font-epilogue font-bold flex items-center justify-center text-center md:items-start md:mx-0 mx-auto md:text-start md:justify-start text-4xl md:text-5xl lg:text-6xl text-black mt-[25px] mb-[25px]">
+                <p className=" font-epilogue font-bold flex items-center justify-center text-center md:items-start md:mx-0 mx-auto md:text-start md:justify-start text-4xl md:text-5xl lg:text-6xl text-black mt-[25px] mb-[25px]">
                     Every Vote <br className="md:hidden block" />Counts!
                 </p>
                 <div className='flex flex-row justify-between'>

@@ -80,7 +80,7 @@ contract ElectionInfo {
         uint256 _start_date,
         uint256 _end_date,
         string memory _aadhar
-    ) public returns (uint256) {
+    ) internal returns (uint256) {
         Election storage voting = elections[numberOfElections];
         //checks if everything is okay
         require(
@@ -160,7 +160,8 @@ contract ElectionInfo {
         uint256 _candidateID,
         string memory _aadhar
     ) internal inPhase(Phase.ONGOING, _electionid) returns (uint256[] memory) {
-        require(_candidateID < elections[_electionid].noOfCandidates && _candidateID >= 0, "Invalid Candidate ID");
+        require(block.timestamp <= elections[_electionid].end_date, "Voting period is over");
+        require(_candidateID < elections[_electionid].noOfCandidates, "Invalid Candidate ID");
         require(!elections[_electionid].voted[keccak256(abi.encodePacked(_aadhar))], "Voter has already voted");
         elections[_electionid].numberOfVotes[_candidateID]++;
         elections[_electionid].voted[hashAadhar(_aadhar)] = true;

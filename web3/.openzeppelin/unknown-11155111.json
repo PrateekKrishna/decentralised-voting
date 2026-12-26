@@ -34,6 +34,11 @@
       "address": "0xf5A37A95F9BBB7F02dAB15a1A322454cfD7b7777",
       "txHash": "0x1a5920c067db52c71a8c8a9b1f7d2cdcf5220b3a866120d0b8c07c455b3b2aab",
       "kind": "transparent"
+    },
+    {
+      "address": "0xbf5B6B537E8357D2e2B95FFA6f9D2b9A508447B8",
+      "txHash": "0xc6b109e3c455db25fb4e14084c3bb3912325f926edd2da3ecc6c869b88362ebf",
+      "kind": "transparent"
     }
   ],
   "impls": {

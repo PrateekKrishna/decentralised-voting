@@ -12,7 +12,7 @@ import PastPhase from "../../components/election/Past";
 import OngoingPhase from "../../components/election/Ongoing";
 
 
-const id = () => {
+const ElectionPage = () => {
   const router = useRouter();
   const electionId = router.query.id;
   const { getElectionResults, getElectionOfUser, getElectionById, startVoting, endVoting } = useStateContext();
@@ -24,20 +24,21 @@ const id = () => {
 
 
   useEffect(() => {
+    if (!router.isReady) return;
     try {
       // setisLoading(true);
       getElectionById(electionId).then((data) => {
         setElection({ ...election, table: data, phase: data?.currPhase });
       })
       getElectionResults(electionId).then((data)=>{
-        setElectionResult({...electionResult, table: data});
+        if (data) setElectionResult({ table: data });
       })
       // setisLoading(false);
       // startVoting(electionId)
     } catch (error) {
       console.log(error);
     }
-  }, [])
+  }, [router.isReady, electionId])
   // console.log(election);
 
 
@@ -65,7 +66,7 @@ const id = () => {
 
 };
 
-export default id;
+export default ElectionPage;
 
 
 

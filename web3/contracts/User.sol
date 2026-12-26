@@ -18,11 +18,16 @@ contract UserInfo is ElectionInfo {
 
     uint256 public noOfUsers;
 
+    // Wallet that registered each account. Calldata is public, so a password hash alone can be
+    // replayed by anyone; every authenticated call must also come from this wallet.
+    mapping(bytes32 => address) private wallets;
+
     // function hashAadhar(string memory _aadhar) private pure returns (bytes32) {
     //     return keccak256(abi.encodePacked(_aadhar));
     // }
 
     function initializer() public {
+        require(noOfUsers == 0, "Already initialized");
         noOfUsers = 1;
         numberOfElections = 0;
     }
@@ -52,6 +57,7 @@ contract UserInfo is ElectionInfo {
         user.noOfElections = 0;
         user.userId = noOfUsers;
         login[aadhar_hash] = password;
+        wallets[aadhar_hash] = msg.sender;
         noOfUsers++;
 
         return aadhar_hash;
@@ -119,8 +125,8 @@ contract UserInfo is ElectionInfo {
 
     function checkCredentials(string memory _aadhar, string memory password) public view returns (bool) {
         bytes32 aadhar_hash = hashAadhar(_aadhar);
-        if(keccak256(abi.encodePacked(login[aadhar_hash])) == keccak256(abi.encodePacked(password))) return true;
-        return false;
+        if (wallets[aadhar_hash] == address(0) || wallets[aadhar_hash] != msg.sender) return false;
+        return keccak256(abi.encodePacked(login[aadhar_hash])) == keccak256(abi.encodePacked(password));
     }
 
     function addCandidates(string memory _name, uint256 _electionid, string memory _party, string memory _image_url, string memory _party_image_url, string memory _aadhar, string memory _password) public {
