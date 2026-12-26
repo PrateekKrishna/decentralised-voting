@@ -2,11 +2,13 @@ import React, { useContext, createContext, useEffect, useState } from "react";
 import { ethers } from "ethers";
 const StateContext = createContext();
 import { contractABI, contractAddress, readOnlyRpcUrl } from "./constants";
+import { ensureSepolia } from "../utils/network";
 if (typeof window !== "undefined") {
   var { ethereum } = window;
 }
 
-const getEthereumContract = () => {
+const getEthereumContract = async () => {
+  await ensureSepolia(ethereum);
   const provider = new ethers.providers.Web3Provider(ethereum);
   const signer = provider.getSigner();
   const transactionsContract = new ethers.Contract(
@@ -101,6 +103,7 @@ export const StateContextProvider = ({ children }) => {
       const accounts = await ethereum.request({
         method: "eth_requestAccounts",
       });
+      await ensureSepolia(ethereum);
       setAddress(accounts[0]);
       window.location.reload();
     } catch (error) {
@@ -112,7 +115,7 @@ export const StateContextProvider = ({ children }) => {
   const createElection = async (image_url, aadhar, election_name, start_date, end_date, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const election_count = await smartContract.createElection(image_url, aadhar, election_name, start_date, end_date, password);
       await election_count.wait();
       console.log(election_count);
@@ -127,7 +130,7 @@ export const StateContextProvider = ({ children }) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
 
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const userID = await smartContract.createUser(name, dob, aadhar, password);
       await userID.wait();
       const validate = await checkCredentials(aadhar, password);
@@ -144,7 +147,7 @@ export const StateContextProvider = ({ children }) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
 
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const req_user = await smartContract.getUser(aadhar);
       return req_user;
     } catch (error) {
@@ -156,7 +159,7 @@ export const StateContextProvider = ({ children }) => {
   const addCandidate = async (candidate_name, electionID, party_name, candidate_image_url, party_image_url, aadhar, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const added_candidate = await smartContract.addCandidates(candidate_name, electionID, party_name, candidate_image_url, party_image_url, aadhar, password);
       await added_candidate.wait();
       console.log(added_candidate);
@@ -169,7 +172,7 @@ export const StateContextProvider = ({ children }) => {
   const doVote = async (electionID, candidateID, aadhar, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const votes = await smartContract.doVote(electionID, candidateID, aadhar, password);
       await votes.wait()
       console.log(votes);
@@ -182,7 +185,7 @@ export const StateContextProvider = ({ children }) => {
   const endVoting = async (electionID, aadhar, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const endVoting_hash = await smartContract.endVoting(electionID, aadhar, password);
       await endVoting_hash.wait();
       console.log(endVoting_hash);
@@ -196,7 +199,7 @@ export const StateContextProvider = ({ children }) => {
   const startVoting = async (electionID, aadhar, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const startVoting_hash = await smartContract.startVoting(electionID, aadhar, password);
       await startVoting_hash.wait();
       console.log(startVoting_hash);
@@ -220,7 +223,7 @@ export const StateContextProvider = ({ children }) => {
   const getCandidates = async (electionID, aadhar) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const candidates = await smartContract.getCandidates(electionID, aadhar);
       console.log(candidates);
     } catch (error) {
@@ -232,7 +235,7 @@ export const StateContextProvider = ({ children }) => {
   // const getAllUsers = async () => {
   //   try {
   //     if (!ethereum) return alert("Please install MetaMask Wallet");
-  //     const smartContract = getEthereumContract();
+  //     const smartContract = await getEthereumContract();
   //     const allUsers = await smartContract.getAllUsers();
   //     console.log(allUsers);
   //   } catch (error) {
@@ -244,7 +247,7 @@ export const StateContextProvider = ({ children }) => {
   const getElectionOfUser = async (aadhar) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const elections_by_aadhar = await smartContract.getElections(aadhar);
       return elections_by_aadhar;
     } catch (error) {
@@ -257,7 +260,7 @@ export const StateContextProvider = ({ children }) => {
   const checkCredentials = async (aadhar, password) => {
     try {
       if (!ethereum) return alert("Please install MetaMask Wallet");
-      const smartContract = getEthereumContract();
+      const smartContract = await getEthereumContract();
       const isValidCredentials = await smartContract.checkCredentials(aadhar, password);
       return isValidCredentials
 
